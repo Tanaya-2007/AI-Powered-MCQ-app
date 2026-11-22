@@ -323,6 +323,7 @@ The frontend runs on `http://localhost:5173` and the backend on `http://localhos
 | `npm start` | Start Express + Socket.io server (port 5001) |
 | `npm run dev` | Start with nodemon (auto-reload) |
 | `npm test` | Run unit tests (Node built-in test runner) |
+| `npm run e2e:db` | Real-database smoke test (needs a pgvector Postgres via `DATABASE_URL`, e.g. `docker run -p 5432:5432 -e POSTGRES_PASSWORD=pw pgvector/pgvector:pg16` with `PGSSLMODE=disable`): file + PDF ingest, pgvector retrieval, per-user isolation (403 on another user's material), and no orphan rows when embedding fails |
 | `npm run e2e` | Real-server smoke tests (no keys/DB needed): boots the server with a fake auth + fake AI provider, checks generation, error codes, uploads, and a live host+player socket game (answers hidden until reveal, no point farming, no room takeover). Needs `npm install` at the repo root for `socket.io-client` |
 
 ---
